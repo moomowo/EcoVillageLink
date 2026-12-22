@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>에코빌리지 안내</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f8f9fa;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .container {
+      background: #fff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      max-width: 360px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: #111;
+    }
+    p {
+      font-size: 14px;
+      color: #666;
+      margin: 0 0 28px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      box-sizing: border-box;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn:last-child {
+      margin-bottom: 0;
+    }
+    .btn-primary {
+      background-color: #01875f;
+      color: #fff;
+    }
+    .btn-dark {
+      background-color: #111;
+      color: #fff;
+    }
+    .btn-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+    .back-link:hover {
+      color: #333;
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 메인 안내 화면 -->
+    <div id="main-view">
+      <h1>ECO VILLAGE</h1>
+      <p>에코빌리지 AR 환경교육 앱</p>
+      <a class="btn btn-dark" href="https://ecoplay.life/contents5">
+        앱 사용방법
+        <span class="btn-sub">설치 및 AR 체험 방법 안내</span>
+      </a>
+      <button type="button" class="btn btn-primary" onclick="handleDownload()">
+        앱 다운로드
+        <span class="btn-sub">Android · iOS</span>
+      </button>
+    </div>
+
+    <!-- 2. PC 등 기타 기기용 스토어 선택 화면 -->
+    <div id="store-view" class="hidden">
+      <h1>에코빌리지 다운로드</h1>
+      <p>사용하시는 기기에 맞는 스토어를 선택해 주세요.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.thebome.ecojoyNature&hl=ko">Google Play에서 다운로드</a>
+      <a class="btn btn-dark" href="https://apps.apple.com/kr/app/%EC%97%90%EC%BD%94%EB%B9%8C%EB%A6%AC%EC%A7%80/id1567550011">App Store에서 다운로드</a>
+      <button type="button" class="back-link" onclick="showMainView()">← 처음으로 돌아가기</button>
+    </div>
+  </div>
+
+  <script>
+    var androidUrl = "https://play.google.com/store/apps/details?id=com.thebome.ecojoyNature&hl=ko";
+    var iosUrl = "https://apps.apple.com/kr/app/%EC%97%90%EC%BD%94%EB%B9%8C%EB%A6%AC%EC%A7%80/id1567550011";
+
+    function handleDownload() {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      // 안드로이드 기기 감지 -> 바로 플레이스토어 이동
+      if (/android/i.test(userAgent)) {
+        window.location.href = androidUrl;
+      }
+      // iOS 기기 감지 -> 바로 앱스토어 이동
+      else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+        window.location.href = iosUrl;
+      }
+      // PC 등 기타 기기 -> 스토어 선택 화면 표시
+      else {
+        document.getElementById("main-view").classList.add("hidden");
+        document.getElementById("store-view").classList.remove("hidden");
+      }
+    }
+
+    function showMainView() {
+      document.getElementById("store-view").classList.add("hidden");
+      document.getElementById("main-view").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
